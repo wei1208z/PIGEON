@@ -1,0 +1,7 @@
+docker build -t pigeon-tw-app .
+
+docker run -it --rm --name pigeon-mapillary -v "C:\Users\weiz\Desktop\pigeon TW\downloads\mapillary:/app/downloads" -e MAPILLARY_TOKEN="YOUR_MAPILLARY_TOKEN" pigeon-tw-app python download_taiwan_mapillary.py --bbox "120.298,22.610,120.303,22.613" --output-dir /app/downloads --max-images 10000 --page-size 50
+
+docker run -it --rm --name pigeon-google -v "C:\Users\weiz\Desktop\pigeon TW\downloads\google:/app/downloads" -e GOOGLE_MAPS_API_KEY="YOUR_GOOGLE_MAPS_API_KEY" pigeon-tw-app python download_google_street_view.py --bbox "120.298,22.610,120.303,22.613" --output-dir /app/downloads --max-images 10000 --step-meters 80 --heading-step 120
+
+docker run -it --rm --name pigeon-train -v "C:\Users\weiz\Desktop\pigeon TW\downloads\google:/app/data" -v "C:\Users\weiz\Desktop\pigeon TW\models:/app/models" pigeon-tw-app python train_geolocation_model.py --metadata /app/data/metadata.jsonl --epochs 10 --batch-size 32 --output-model /app/models/geolocation_model.pt
